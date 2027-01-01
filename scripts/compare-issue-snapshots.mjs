@@ -7,8 +7,8 @@ const valueAfter = (flag, fallback) => {
   return index >= 0 && args[index + 1] ? args[index + 1] : fallback;
 };
 
-const previousPath = valueAfter("--previous", "data/metrics/issue-snapshots/2026-H1.json");
-const currentPath = valueAfter("--current", "data/metrics/issue-snapshots/2026-H2.json");
+const previousPath = valueAfter("--previous", "data/metrics/issue-snapshots/2026-H2.json");
+const currentPath = valueAfter("--current", "data/metrics/issue-snapshots/2027-H1.json");
 const outputPath = valueAfter("--output", "artifacts/issue-snapshot-diff.json");
 
 const previous = JSON.parse(await readFile(previousPath, "utf8"));

@@ -1,0 +1,112 @@
+{
+  "snapshot_id": "2027-H1",
+  "label": "Jan-Jun 2027",
+  "period_start": "2027-01-01",
+  "period_end": "2027-06-30",
+  "created_at": "2027-01-01",
+  "snapshot_type": "current_partial_period",
+  "methodology_version": "factual-indicators-1.0.0",
+  "source_registry_version": "1.1.0",
+  "source_ids": [
+    "DVR_STATE_PLAN_PAGE_2026",
+    "DVR_STATE_PLAN_FINAL_2026",
+    "DVR_STATE_PLAN_DRAFT_2026",
+    "DVR_OOS_CURRENT",
+    "DVR_CSNA_2025",
+    "DVR_STRATEGIC_GOALS_2026",
+    "FED_ECFR_361_36",
+    "FED_RSA_VR_PROGRAM"
+  ],
+  "indicators": [
+    {
+      "issue_id": "resource-capacity",
+      "comparison_key": "closed_priority_categories",
+      "value": 5,
+      "display": "5 of 5 priority categories closed (observed Jan. 1, 2027)",
+      "data_state": "observed",
+      "source_ids": [
+        "DVR_OOS_CURRENT"
+      ]
+    },
+    {
+      "issue_id": "counselor-workload",
+      "comparison_key": null,
+      "value": null,
+      "display": "Source conflict retained: 64% current final plan; 40% previously reviewed 2026 draft",
+      "data_state": "source_conflict",
+      "source_ids": [
+        "DVR_STATE_PLAN_FINAL_2026",
+        "DVR_STATE_PLAN_DRAFT_2026"
+      ]
+    },
+    {
+      "issue_id": "staff-continuity",
+      "comparison_key": null,
+      "value": 43,
+      "display": "43.0% of 682 respondents reported one counselor — prior CSNA result carried forward; current extraction unavailable",
+      "data_state": "latest_available_measure",
+      "source_ids": [
+        "DVR_CSNA_2025"
+      ]
+    },
+    {
+      "issue_id": "funding-pressure",
+      "comparison_key": "case_service_expenditures_py2024",
+      "value": 27.4,
+      "display": "$27.4M PY2024 case-service expenditures — existing 2026 State Plan report, not a new 2027 measure",
+      "data_state": "latest_available_measure",
+      "source_ids": [
+        "DVR_STATE_PLAN_FINAL_2026"
+      ]
+    },
+    {
+      "issue_id": "communication-reliability",
+      "comparison_key": "contact_standard",
+      "value": null,
+      "display": "48-hour response standard; interactions documented within 10 days — existing 2026 State Plan report, not a new 2027 measure",
+      "data_state": "latest_available_measure",
+      "source_ids": [
+        "DVR_STATE_PLAN_FINAL_2026",
+        "DVR_STATE_PLAN_DRAFT_2026"
+      ]
+    },
+    {
+      "issue_id": "staffing-pipeline",
+      "comparison_key": "counselors_hired_prior_year",
+      "value": 37,
+      "display": "37 VR counselors hired in the prior year — existing 2026 State Plan report, not a new 2027 measure",
+      "data_state": "latest_available_measure",
+      "source_ids": [
+        "DVR_STATE_PLAN_FINAL_2026"
+      ]
+    },
+    {
+      "issue_id": "accessibility",
+      "comparison_key": null,
+      "value": 93.6,
+      "display": "93.6% reported access in primary language (n=839) — prior CSNA result carried forward; current extraction unavailable",
+      "data_state": "latest_available_measure",
+      "source_ids": [
+        "DVR_CSNA_2025"
+      ]
+    }
+  ],
+  "unresolved_outcomes": [
+    {
+      "issue_id": "accessibility",
+      "label": "June 2026 ADA Action Plan target result not located in the current public source set."
+    },
+    {
+      "issue_id": "staff-continuity",
+      "label": "January 1 CSNA retrieval blocked; prior Table 10 and narrative conflict retained without new verification."
+    },
+    {
+      "issue_id": "accessibility",
+      "label": "January 1 CSNA retrieval blocked; prior primary-language access measure carried forward, not a new observation."
+    },
+    {
+      "issue_id": "communication-reliability",
+      "label": "CSNA reachability evidence carried forward; statewide response-standard compliance remains unknown."
+    }
+  ]
+}

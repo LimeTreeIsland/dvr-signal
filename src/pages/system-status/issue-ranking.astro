@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import IssueSparkline from "../../components/IssueSparkline.astro";
 import issueData from "../../../data/metrics/issue-ranking.json";
 import sourceRegistry from "../../../data/metrics/issue-source-registry.json";
-import snapshotH1 from "../../../data/metrics/issue-snapshots/2026-H1.json";
+import snapshotH1 from "../../../data/metrics/issue-snapshots/2027-H1.json";
 import snapshotH2 from "../../../data/metrics/issue-snapshots/2026-H2.json";
 import {
   evidenceStateLabel,
@@ -20,7 +20,7 @@ const issues = issueData.issues as IssueRecord[];
 const sources = sourceRegistry.sources;
 const sourceMap = new Map(sources.map((source) => [source.id, source]));
 const issueMap = new Map(issues.map((issue) => [issue.issue_id, issue]));
-const changes = compareSnapshots(snapshotH1 as IssueSnapshot, snapshotH2 as IssueSnapshot);
+const changes = compareSnapshots(snapshotH2 as IssueSnapshot, snapshotH1 as IssueSnapshot);
 
 const sourceLayerLabels: Record<string, string> = {
   dvr_dshs: "DVR / DSHS material",
@@ -92,11 +92,12 @@ const groupedSources = (sourceIds: string[]) => {
       </p>
 
       <div class="snapshot-meta">
-        <span><strong>Current snapshot</strong> Jul-Dec 2026</span>
+        <span><strong>Current snapshot</strong> {snapshotH1.label} (partial)</span>
         <span><strong>Source registry</strong> v{sourceRegistry.version}</span>
         <span><strong>Method</strong> factual indicators v1.0.0</span>
-        <span><strong>Reviewed</strong> {sourceRegistry.retrieved_date}</span>
+        <span><strong>Review date</strong> {sourceRegistry.retrieved_date}</span>
       </div>
+      <p class="snapshot-note">January 1 review: six of seven allowlisted sources returned text. The CSNA could not be re-extracted; its prior research values and the previously reviewed draft are carried forward. No end-of-June 2027 measurement is implied.</p>
     </header>
 
     <section class="change-panel" aria-labelledby="changed-title">
@@ -105,7 +106,7 @@ const groupedSources = (sourceIds: string[]) => {
           <p class="eyebrow">Snapshot comparison</p>
           <h2 id="changed-title">What changed since the last review?</h2>
         </div>
-        <span class="period-chip">2026 H1 → 2026 H2</span>
+        <span class="period-chip">2026 H2 → 2027 H1</span>
       </div>
 
       <div class="change-grid">
@@ -308,8 +309,13 @@ const groupedSources = (sourceIds: string[]) => {
         </article>
         <article>
           <strong>2026 H2</strong>
+          <span>Historical partial-period record</span>
+          <p>Official indicators, source conflicts, and CSNA evidence recorded September 27, 2026.</p>
+        </article>
+        <article>
+          <strong>2027 H1</strong>
           <span>Current partial period</span>
-          <p>Current official indicators, source conflicts, and new CSNA evidence are recorded.</p>
+          <p>January 1 observation: all five priority categories remained closed. Existing report-period measures and source limits are retained.</p>
         </article>
       </div>
     </section>

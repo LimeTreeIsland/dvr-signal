@@ -4,7 +4,7 @@ const ranking = JSON.parse(await readFile("data/metrics/issue-ranking.json", "ut
 const registry = JSON.parse(await readFile("data/metrics/issue-source-registry.json", "utf8"));
 const watch = JSON.parse(await readFile("sources/issue-ranking-watch.json", "utf8"));
 
-const snapshotIds = ["2025-H2", "2026-H1", "2026-H2"];
+const snapshotIds = ["2025-H2", "2026-H1", "2026-H2", "2027-H1"];
 const snapshots = [];
 for (const id of snapshotIds) {
   snapshots.push(JSON.parse(await readFile("data/metrics/issue-snapshots/" + id + ".json", "utf8")));
@@ -69,6 +69,9 @@ for (const source of watch.sources) {
   if (!allowed.includes(host)) failures.push("Watch source host is not allowlisted: " + host);
 }
 
+const current = snapshots.at(-1);
+if (current.snapshot_id !== ranking.snapshot_id) failures.push("Current snapshot must match ranking data.");
+if (current.source_registry_version !== registry.version) failures.push("Current snapshot must match registry version.");
 for (const snapshot of snapshots) {
   if (!snapshot.methodology_version || !snapshot.source_registry_version) {
     failures.push(snapshot.snapshot_id + ": missing snapshot provenance version");
