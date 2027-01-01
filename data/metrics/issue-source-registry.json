@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "retrieved_date": "2026-09-27",
+  "version": "1.1.0",
+  "retrieved_date": "2027-01-01",
   "sources": [
     {
       "id": "DVR_STATE_PLAN_PAGE_2026",
@@ -18,6 +18,10 @@
         {
           "locator": "DVR operates under the 2026–2028 State Plan",
           "proposition": "The official State Plan page identifies the 2026–2028 plan as effective July 12, 2026 through June 30, 2028."
+        },
+        {
+          "locator": "DVR operates under the 2026–2028 State Plan, observed January 1, 2027",
+          "proposition": "The current agency page continues to identify the same effective dates and links the plan at https://www.dshs.wa.gov/sites/default/files/2026-08/DVRStatePlan2026-2028.pdf. The existing allowlisted PDF was independently retrieved as text; the monitoring URL has not been changed."
         }
       ]
     },
@@ -100,6 +104,10 @@
         {
           "locator": "Order of Selection status and priority-category table",
           "proposition": "DVR states that all five priority-of-service categories closed on Dec. 8, 2025; the current table lists Categories 1 through 5 as Closed."
+        },
+        {
+          "locator": "Priority-category table, observed January 1, 2027",
+          "proposition": "All five priority categories were still listed as closed on the January 1, 2027 review; the page continues to identify December 8, 2025 as the closure date."
         }
       ]
     },
@@ -204,5 +212,55 @@
       "url": "/dashboard/",
       "pinpoints": []
     }
-  ]
+  ],
+  "review_coverage": {
+    "review_date": "2027-01-01",
+    "prior_watch_run": "https://github.com/LimeTreeIsland/dvr-signal/actions/runs/52422263116",
+    "prior_watch_date": "2026-12-29",
+    "note": "Review date is not a certification that every source was re-extracted. Six of seven allowlisted sources returned text; the CSNA was blocked. The superseded draft is outside the monitoring allowlist and is retained from the prior review. Participant aggregates were not published. Prior watch fingerprints and current extracted propositions are different evidence types.",
+    "sources": [
+      {
+        "source_id": "DVR_STATE_PLAN_PAGE_2026",
+        "prior_watch_change": "changed",
+        "tinyfish_status": "retrieved",
+        "note": "Effective dates July 12, 2026 through June 30, 2028 confirmed. Redirect to the current DSHS State Plan page; official plan link now uses the www.dshs.wa.gov host. No tracked proposition changed."
+      },
+      {
+        "source_id": "DVR_STATE_PLAN_FINAL_2026",
+        "prior_watch_change": "unchanged",
+        "tinyfish_status": "retrieved",
+        "note": "Final-plan statements of 64% VRC4 caseloads above 100, 37 hires in the prior year, $17.5M/$27.4M case-service expenditures, $7.5M projected funding gap, $3.5M lower SSA reimbursement, 48-hour contact standard, 10-day documentation, and 30-day departure reply reconfirmed in extracted text. These are existing report-period measures, not new 2027 outcomes."
+      },
+      {
+        "source_id": "DVR_OOS_CURRENT",
+        "prior_watch_change": "changed",
+        "tinyfish_status": "retrieved",
+        "note": "All five categories remain closed in the official current table; original closure date December 8, 2025. Observation January 1, 2027. No waitlist count established."
+      },
+      {
+        "source_id": "DVR_CSNA_2025",
+        "prior_watch_change": "unchanged",
+        "tinyfish_status": "fetch_error",
+        "note": "TinyFish returned HTTP 403 for the exact allowlisted URL. Dec. 29 GitHub monitor reported identical SHA-256 to preceding check, redirecting to /media/4793/download?inline. Prior CSNA measures, narrative/table conflict and citation retained; current extraction not reverified."
+      },
+      {
+        "source_id": "DVR_STRATEGIC_GOALS_2026",
+        "prior_watch_change": "changed",
+        "tinyfish_status": "retrieved",
+        "note": "Redirect to past strategic plan; June 2026 targets remain as previously recorded. Target achievement not established by this page."
+      },
+      {
+        "source_id": "FED_ECFR_361_36",
+        "prior_watch_change": "changed",
+        "tinyfish_status": "retrieved",
+        "note": "Dec. 29 monitor's final URL was unblock.federalregister.gov, not regulation text; its hash difference is not evidence of legal amendment. TinyFish returned section 361.36 text at canonical eCFR section. No legal interpretation or rule changed."
+      },
+      {
+        "source_id": "FED_RSA_VR_PROGRAM",
+        "prior_watch_change": "changed",
+        "tinyfish_status": "retrieved",
+        "note": "Formula-grant program description reconfirmed. No new Washington-specific award or expenditure measure established."
+      }
+    ]
+  }
 }
